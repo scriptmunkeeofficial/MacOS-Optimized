@@ -135,7 +135,7 @@ metafile = true
 
 [[files]]
 file = "mods/screenshot-manager-enhanced.pw.toml"
-hash = "6e868d198508712da24a9951e1dfc060f4e51d7d19897f497139ebfff7485398"
+hash = "d39b745f5602ec161669fb2bab77fb7f12e281f82e899fd4dcad84465383e3e8"
 metafile = true
 
 [[files]]
