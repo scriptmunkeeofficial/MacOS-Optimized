@@ -4,7 +4,7 @@ Fabric-based Minecraft modpack tuned for macOS and Apple Silicon, managed with [
 
 ## Version Directories
 
-- **Active targets (9):** `1.21.1`, `1.21.4`, `1.21.5`, `1.21.7-8` (MC `1.21.8`), `1.21.9-10` (MC `1.21.10`), `1.21.11`, `26.1` (MC `26.1.2`), `26.2`, `26.3`.
+- **Active targets (10):** `1.21.1`, `1.21.4`, `1.21.5`, `1.21.7-8` (MC `1.21.8`), `1.21.9-10` (MC `1.21.10`), `1.21.11`, `26.1` (MC `26.1.2`), `26.2`, `26.3`, `26.4`.
 - **Frozen / legacy:** `1.21.6` — leave unchanged unless explicitly requested.
 - Each `versions/<ver>/` directory is independent; update and refresh each touched directory separately.
 

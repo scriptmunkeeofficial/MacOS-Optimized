@@ -127,11 +127,20 @@ class TestScriptsAndSkills(unittest.TestCase):
     def test_validate_version_files_for_26_3(self):
         self.assertTrue(validate_version_files("26.3"))
 
+    def test_validate_version_files_for_26_4(self):
+        self.assertTrue(validate_version_files("26.4"))
+
     def test_validate_mrpack_artifact_for_26_3(self):
         import shutil
         if not shutil.which("packwiz") and not os.path.exists("builds/Mac OS Optimized-26.3.mrpack"):
             self.skipTest("'packwiz' executable not found in PATH and no pre-built .mrpack in builds/")
         self.assertTrue(validate_mrpack_artifact("26.3"))
+
+    def test_validate_mrpack_artifact_for_26_4(self):
+        import shutil
+        if not shutil.which("packwiz") and not os.path.exists("builds/Mac OS Optimized-1.3.1+mc26.4.mrpack"):
+            self.skipTest("'packwiz' executable not found in PATH and no pre-built .mrpack in builds/")
+        self.assertTrue(validate_mrpack_artifact("26.4"))
 
     def test_skills_frontmatter(self):
         skill_paths = sorted(glob.glob(".agents/skills/*/SKILL.md"))
@@ -244,24 +253,32 @@ class TestScriptsAndSkills(unittest.TestCase):
 
     def test_get_expected_mrpack_candidates(self):
         self.assertEqual(
+            get_expected_mrpack_candidates("26.4")[0],
+            "builds/Mac OS Optimized-1.3.1+mc26.4.mrpack",
+        )
+        self.assertEqual(
+            get_expected_mrpack_candidates("26.3")[0],
+            "builds/Mac OS Optimized-1.3.1+mc26.3.mrpack",
+        )
+        self.assertEqual(
             get_expected_mrpack_candidates("26.2")[0],
-            "builds/Mac OS Optimized-1.3.0+mc26.2.mrpack",
+            "builds/Mac OS Optimized-1.3.1+mc26.2.mrpack",
         )
         self.assertEqual(
             get_expected_mrpack_candidates("26.1")[0],
-            "builds/Mac OS Optimized-1.3.0+mc26.1.2.mrpack",
+            "builds/Mac OS Optimized-1.3.1+mc26.1.2.mrpack",
+        )
+        self.assertEqual(
+            get_expected_mrpack_candidates("1.21.11")[0],
+            "builds/Mac OS Optimized-1.3.1+mc1.21.11.mrpack",
         )
         self.assertEqual(
             get_expected_mrpack_candidates("1.21.7-8")[0],
             "builds/Mac OS Optimized-1.3.0+mc1.21.8.mrpack",
         )
-        self.assertEqual(
-            get_expected_mrpack_candidates("26.3")[0],
-            "builds/Mac OS Optimized-1.3.0+mc26.3.mrpack",
-        )
 
-    def test_validate_version_files_v1_3_0_targets(self):
-        targets = ["1.21.1", "1.21.4", "1.21.5", "1.21.7-8", "1.21.9-10", "1.21.11", "26.1", "26.2", "26.3"]
+    def test_validate_version_files_active_targets(self):
+        targets = ["1.21.1", "1.21.4", "1.21.5", "1.21.7-8", "1.21.9-10", "1.21.11", "26.1", "26.2", "26.3", "26.4"]
         for ver in targets:
             with self.subTest(version=ver):
                 self.assertTrue(validate_version_files(ver))

@@ -11,7 +11,7 @@ Rolls out a unified release (e.g., `1.3.0` -> `1.3.1`) across active `versions/*
 
 ## Version Scope & Mapping
 
-- **Active targets (9):** `1.21.1`, `1.21.4`, `1.21.5`, `1.21.7-8`, `1.21.9-10`, `1.21.11`, `26.1`, `26.2`, `26.3`
+- **Active targets (10):** `1.21.1`, `1.21.4`, `1.21.5`, `1.21.7-8`, `1.21.9-10`, `1.21.11`, `26.1`, `26.2`, `26.3`, `26.4`
 - **Frozen / legacy (skip unless asked):** `1.21.6`
 - **Directory-to-MC mapping (check `pack.toml` `versions.minecraft`):**
   - `1.21.7-8` -> `1.21.8`
