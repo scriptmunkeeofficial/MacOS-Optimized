@@ -39,6 +39,11 @@ hash = "e1bb88d0a0f49a4c1c0b2f89863de7653e86b2c629034819e829c25856aac269"
 metafile = true
 
 [[files]]
+file = "mods/capes.pw.toml"
+hash = "8462f48f7578d8c8828d56cb92149051757aab03fd7621e6590bf6877bc53024"
+metafile = true
+
+[[files]]
 file = "mods/cloth-config.pw.toml"
 hash = "d1baa3277f105b145615790ea6c7f5ad57308a3c5480242dc4d25dfb33b6bfe9"
 metafile = true
@@ -136,6 +141,11 @@ metafile = true
 [[files]]
 file = "mods/shulkerboxtooltip.pw.toml"
 hash = "2dd888e3feda3bc0287b80731586dead95b632fe3431c663ee6fa651134779ea"
+metafile = true
+
+[[files]]
+file = "mods/simple-hud-enhanced.pw.toml"
+hash = "550d7fa4cc81ce7842877d690c01210529ab048127af200bfaab714cb6b6b498"
 metafile = true
 
 [[files]]

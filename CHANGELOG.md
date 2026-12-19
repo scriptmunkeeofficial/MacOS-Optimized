@@ -54,8 +54,7 @@ Adds Minecraft `26.4.1` support (`versions/26.4/`, with `acceptable-game-version
   - Sodium Extra (`0.9.6-beta.1+mc26.3` -> `0.9.10+mc26.4.1`)
   - YetAnotherConfigLib (`3.9.7+26.3-fabric` -> `3.9.12+26.4-fabric`)
   - Zoomify (`2.17.0+mc26.3-universal` -> `2.17.2+mc26.4-universal`)
-- Retained (`26.4.1`): retiNO (`1.2.0`, `minecraft >=26.3-alpha.9`), FerriteCore (`9.0.0-fabric`), Clumps (`ly-clumps-v1.1.0.jar`)
-- Removed (`26.4.1` only): Capes (`1.5.10+26.3`, hard-requires `minecraft ~26.3`) and Simple HUD Enhanced (`4.7.5`, hard-requires `minecraft >=26.3- <26.4-`) pending `26.4.x`-compatible releases
+- Retained (`26.4.1`): retiNO (`1.2.0`, `minecraft >=26.3-alpha.9`), FerriteCore (`9.0.0-fabric`), Clumps (`ly-clumps-v1.1.0.jar`), Capes (`1.5.10+26.3`, pending `26.4.x` release), Simple HUD Enhanced (`4.7.5`, pending `26.4.x` release)
 - Existing mods on `1.21.11`, `26.1.2`, `26.2`, `26.3`: unchanged (aside from Screenshot Manager Enhanced)
 
 **Shaderpack Changes:**
