@@ -1,16 +1,16 @@
 name = "Mac OS Optimized"
 author = "scriptmunkee"
-version = "1.3.0"
+version = "1.3.1"
 pack-format = "packwiz:1.1.0"
 
 [index]
 file = "index.toml"
 hash-format = "sha256"
-hash = "f59e33ad64f553de837498e207e586f235fa99958cbe35949d5de01c17dd994a"
+hash = "2f6c35cd6139cf8764b667ad5af4200d0b6eff55c0b55b981c347d6c5e83fca8"
 
 [versions]
 fabric = "0.20.1"
-minecraft = "26.3"
+minecraft = "26.4"
 
 [options]
 acceptable-game-versions = []

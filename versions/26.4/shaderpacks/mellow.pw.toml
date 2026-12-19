@@ -1,13 +1,13 @@
 name = "Mellow"
-filename = "Mellow v3.5.zip"
+filename = "Mellow v3.5.1.zip"
 side = "client"
 
 [download]
-url = "https://cdn.modrinth.com/data/BUxf36AP/versions/DmXr7SxM/Mellow%20v3.5.zip"
+url = "https://cdn.modrinth.com/data/BUxf36AP/versions/PBhzx8fG/Mellow%20v3.5.1.zip"
 hash-format = "sha512"
-hash = "5828a84bec5c307a574e08e72e4aace4c59d2b0ad34a55e95c0922de3b67a29a27b834407e3aa5fb8c501a72e57ab37067e481f7c5da9ae25652624d4e776d3d"
+hash = "62a1892563f27fc1ae66e047d52f2b9979c7a67c5dab3ad14089aac721f840d3f663e5b7903de0b21fe3c1798eb5eb698b867483cc32f405153803ee05e898c6"
 
 [update]
 [update.modrinth]
 mod-id = "BUxf36AP"
-version = "DmXr7SxM"
+version = "PBhzx8fG"
