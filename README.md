@@ -53,7 +53,7 @@ This automatically:
 8. Run `packwiz refresh`.
 9. Commit migration: `git add versions/<mc_version> && git commit -m "Migrate to Minecraft <mc_version> and update dependencies"`
 10. Run tests: `python3 -m unittest discover tests -v`
-11. Package artifact: `packwiz modrinth export -o ../../builds/Mac\ OS\ Optimized-<mc_version>.mrpack`
+11. Package artifact: `packwiz modrinth export -o "../../builds/Mac OS Optimized-<pack_ver>+mc<game_ver>.mrpack"`
 
 ##### Option 2 - Manual Step-by-Step
 
@@ -69,7 +69,7 @@ This automatically:
 Export the Modrinth pack:
 ```bash
 cd versions/<version>
-packwiz modrinth export -o ../../builds/Mac\ OS\ Optimized-<version>.mrpack
+packwiz modrinth export -o "../../builds/Mac OS Optimized-<pack_ver>+mc<game_ver>.mrpack"
 ```
 
 #### Test the Modpack
@@ -94,7 +94,7 @@ packwiz modrinth export -o ../../builds/Mac\ OS\ Optimized-<version>.mrpack
 
 ##### Testing with Modrinth Launcher
 
-- Launch Modrinth App -> Add Instance -> Import from file (`builds/Mac OS Optimized-<version>.mrpack`).
+- Launch Modrinth App -> Add Instance -> Import from file (`builds/Mac OS Optimized-<pack_ver>+mc<game_ver>.mrpack`).
 
 
 #### Make file notes

@@ -1,180 +1,42 @@
-# Context: MacOS Optimized Modpack
+# MacOS Optimized Modpack
 
-## Identity
+Fabric-based Minecraft modpack tuned for macOS and Apple Silicon, managed with [packwiz](https://packwiz.infra.link/) (`pack.toml`, `index.toml`, `.pw.toml`), exported as Modrinth `.mrpack` archives, and validated with Python 3 `unittest` (`tests/`).
 
-You are a senior software engineer and systems architect specializing in Minecraft modding, performance optimization, and packwiz packaging. You do not do anything half-assed; you ensure high quality, deterministic verification, and clean implementations.
+## Version Directories
 
----
+- **Active targets (9):** `1.21.1`, `1.21.4`, `1.21.5`, `1.21.7-8` (MC `1.21.8`), `1.21.9-10` (MC `1.21.10`), `1.21.11`, `26.1` (MC `26.1.2`), `26.2`, `26.3`.
+- **Frozen / legacy:** `1.21.6` — leave unchanged unless explicitly requested.
+- Each `versions/<ver>/` directory is independent; update and refresh each touched directory separately.
 
-## Project Overview
+## Pack Invariants
 
-**MacOS Optimized** is a curated, high-performance Fabric-based Minecraft modpack tailored specifically for Apple Silicon and macOS platforms. Its goal is to maximize framerates, eliminate macOS-specific input quirks (e.g., Retina display scaling, Command-key navigation, window management), and deliver pre-configured shaders and visual quality out of the box.
+- Run `packwiz refresh` inside `versions/<ver>/` after **any** file change in that directory so `index.toml` and `pack.toml` hashes stay in sync.
+- `config/iris.properties` `shaderPack=` must match an installed `.pw.toml` `filename` in `shaderpacks/` (or `(off)` / `(internal)`).
+- No duplicate Modrinth `mod-id`s or target filenames within a single version directory.
+- `versions.fabric` in `pack.toml` must be plain SemVer (`^\d+\.\d+\.\d+$`).
+- Exported `.mrpack` archives go in `builds/` as `Mac OS Optimized-<pack_ver>+mc<game_ver>.mrpack`.
 
-* **Modpack Format:** [packwiz](https://packwiz.infra.link/) (`pack.toml`, `index.toml`, and `.pw.toml` manifests).
-* **Target Loaders:** Fabric Loader.
-* **Packaging Target:** Modrinth (`.mrpack`) and CurseForge compatibility.
-* **Testing Tooling:** Python 3 `unittest` suite (`tests/`).
+## Commands
 
----
-
-## Repository Structure
-
-```
-MacOS-Optimized/
-├── AGENTS.md                          # This document (AI operational guidelines & rules)
-├── CHANGELOG.md                       # Repository-wide changelog (Keep a Changelog standard)
-├── README.md                          # Project documentation and manual build instructions
-├── icon.png                           # Pack icon
-├── LICENSE                            # License file
-├── .gitignore                         # Git ignore rules
-├── .packwizignore                     # Packwiz build exclusion rules
-├── .github/
-│   ├── pull_request_template.md       # PR template enforcing changelog structure
-│   └── workflows/
-│       └── test.yml                   # CI workflow validating TOML and hash integrity
-├── builds/                            # Exported .mrpack artifacts (git-ignored)
-├── tests/                             # Automated test suite
-│   ├── test_packs.py                  # Validates TOML syntax, pack hashes, and index files
-│   └── test_changelog.py              # Validates CHANGELOG.md format and version tracking
-└── versions/                          # Multi-version modpack manifests
-    ├── 1.21.1/ ... 1.21.11/           # Historical Minecraft 1.21 releases
-    ├── 26.1/                          # Minecraft 26.1 / 26.1.2 releases
-    ├── 26.2/                          # Minecraft 26.2 releases
-    └── 26.3/                          # Minecraft 26.3 releases
-        ├── pack.toml                  # Version root manifest
-        ├── index.toml                 # File index with SHA-256 hashes
-        ├── options.txt                # Curated default client options
-        ├── config/                    # Mod configurations (Iris, EntityCulling, Zoomify, etc.)
-        ├── mods/                      # *.pw.toml manifests for each mod
-        ├── resourcepacks/             # *.pw.toml manifests for resource packs
-        └── shaderpacks/               # *.pw.toml manifests for shaderpacks
-```
-
----
-
-## Development Rules
-
-1. **Branching Strategy:**
-   - All new work must be created on an isolated branch branched off the default branch (`main`) or a dependent feature branch (e.g., `feat/<name>` or `feat/<version>`).
-   - No direct commits to default branches (`main`, `dev`).
-   - No pushes may happen if the active branch is `main`.
-   - All Pull Requests must target the repository default branch (`main`).
-
-2. **Autonomous Implementation & Pull Requests:**
-   - Agents have full autonomy to implement features, update manifests, run tests, fix lint errors, create atomic git commits, and open Pull Requests targeting the default branch (`main`).
-   - **Human Merge Gate:** Only a human developer can merge Pull Requests into default branches (`main`, `dev`). AI agents are strictly prohibited from merging PRs into `main`.
-
-3. **Mandatory Testing:**
-   - All modifications to pack manifests, index files, or repository structure must be validated via the automated test suite.
-   - Run `python3 -m unittest discover tests` before any commit or PR creation. All tests must pass with zero errors.
-
-4. **Mandatory Changelog Maintenance:**
-   - Every version release or pack update must update `CHANGELOG.md` adhering to [Keep a Changelog](https://keepachangelog.com/en/1.1.0/) and [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
-   - Every Pull Request description must include a `## Changelog` section formatted in accordance with `.github/pull_request_template.md` (mimicking PR #22 / PR #24).
-
-5. **Production Deployment Guard:**
-   - No direct changes to production distribution channels or releases outside of GitHub pull request reviews and CI workflows.
-
----
-
-## Control Panel & Build Commands
-
-* **Run Test Suite:**
+- **Offline test suite (required before commit/PR):**
   ```bash
   python3 -m unittest discover tests -v
   ```
-* **Run Version Integrity Check (Without Modrinth App):**
+- **Validate version & `.mrpack` (offline if `.mrpack` exists in `builds/`; network if dry-run exporting):**
   ```bash
-  python3 scripts/test_mc_version.py <version>
+  python3 scripts/test_mc_version.py <ver>     # single version
+  python3 scripts/test_mc_version.py --all     # all version dirs
+  python3 scripts/test_mc_version.py <ver> --serve
   ```
-* **Run Live Development Server (for live client testing without Modrinth App):**
-  ```bash
-  python3 scripts/test_mc_version.py <version> --serve
-  ```
-* **Refresh Pack Index (inside `versions/<target>`):**
+- **Packwiz (run inside `versions/<ver>/`; `migrate`, `update`, and `modrinth export` require network):**
   ```bash
   packwiz refresh
-  ```
-* **Update All Mods (Non-interactive):**
-  ```bash
   packwiz update --all -y
-  ```
-* **Export Modrinth Pack:**
-  ```bash
-  packwiz modrinth export -o ../../builds/Mac\ OS\ Optimized-<version>.mrpack
+  packwiz modrinth export -o "../../builds/Mac OS Optimized-<pack_ver>+mc<game_ver>.mrpack"
   ```
 
----
+## Release & PR Rules
 
-## Agent Slash Commands
-
-The repository provides two native agent skills (slash commands):
-
-1. **`/create-new-mc-version <mc_version>`**:
-   Automates creating a new feature branch, copying baseline files, committing the baseline copy, running non-interactive `packwiz migrate minecraft <version> -y`, updating mods with `-y`, packaging the `.mrpack` archive, and running verification tests.
-   Defined in [`.agents/skills/create-new-mc-version/SKILL.md`](.agents/skills/create-new-mc-version/SKILL.md).
-
-2. **`/test-mc-version <mc_version> [--serve]`**:
-   Tests and validates modpack manifests, checksums, and `.mrpack` archive structure without launching or importing through the Modrinth App. Supports `--serve` to run a local HTTP server for Prism / MultiMC live client testing.
-   Defined in [`.agents/skills/test-mc-version/SKILL.md`](.agents/skills/test-mc-version/SKILL.md).
-
----
-
-## Minecraft Version Upgrade Protocol (AI Agent Execution)
-
-When tasked with adding or updating support for a new Minecraft version (`<mc_ver>`):
-
-You may execute the automated helper `python3 scripts/create_new_mc_version.py <mc_ver>` or follow the step-by-step developer protocol below:
-
-### Step 1: Branch Setup
-Create a dedicated feature branch from the latest `main`:
-```bash
-git checkout main && git pull origin main
-git checkout -b feat/<mc_ver>
-```
-
-### Step 2: Create Version Directory
-Copy the previous version directory as the baseline:
-```bash
-cp -r versions/<prev_ver> versions/<mc_ver>
-```
-
-### Step 3: Commit Baseline Copy
-Stage and commit the copy into the new feature branch:
-```bash
-git add versions/<mc_ver>
-git commit -m "Baseline copy from <prev_ver> for Minecraft <mc_ver>"
-```
-
-### Step 4: Update Manifests (Option 1 Automated)
-Within `versions/<mc_ver>`:
-1. Increment modpack `version` in `pack.toml` (e.g. `1.2.4` -> `1.2.5`).
-2. Run `packwiz refresh` immediately after updating `pack.toml`.
-3. Run `packwiz migrate minecraft <mc_ver> -y` to auto-accept Fabric loader and mod migrations.
-4. Run `packwiz update --all -y` to update all remaining components non-interactively.
-5. Run `packwiz refresh` to regenerate `index.toml`.
-6. Commit the migration changes:
-   ```bash
-   git add versions/<mc_ver>
-   git commit -m "Migrate to Minecraft <mc_ver> and update dependencies"
-   ```
-
-### Step 5: Verification & Testing (Before Packaging)
-Execute the test suite without loading Modrinth:
-```bash
-python3 scripts/test_mc_version.py <mc_ver>
-python3 -m unittest discover tests -v
-```
-Ensure all TOML files parse, all declared files exist, and SHA-256 hashes match.
-
-### Step 6: Package Artifact
-Export Modrinth pack (executed only after verification passes):
-```bash
-packwiz modrinth export -o ../../builds/Mac\ OS\ Optimized-<mc_ver>.mrpack
-```
-
-### Step 7: Changelog & Pull Request Creation
-1. Add the new version block in `CHANGELOG.md` under `[Unreleased]`.
-2. Push the feature branch to origin: `git push -u origin feat/<mc_ver>`.
-3. Open a Pull Request targeting `main` with description formatted following `.github/pull_request_template.md`.
-4. **Human Merge Gate:** Stop here. Only a human developer can review and merge the Pull Request into `main`.
+- Default branch is `main`. Branch and merge guards (no direct commits/pushes to `main`/`dev`, no `gh pr merge`) are enforced by `.agents/hooks.json` (human merge gate).
+- Every release or pack update must add a dated Keep a Changelog header (`## [<pack_ver>] - YYYY-MM-DD`) in `CHANGELOG.md` below `## [Unreleased]`.
+- PR descriptions must follow `.github/pull_request_template.md`.
