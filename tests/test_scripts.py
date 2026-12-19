@@ -138,7 +138,7 @@ class TestScriptsAndSkills(unittest.TestCase):
 
     def test_validate_mrpack_artifact_for_26_4(self):
         import shutil
-        if not shutil.which("packwiz") and not os.path.exists("builds/Mac OS Optimized-1.3.1+mc26.4.mrpack"):
+        if not shutil.which("packwiz") and not os.path.exists("builds/Mac OS Optimized-1.3.1+mc26.4.1.mrpack"):
             self.skipTest("'packwiz' executable not found in PATH and no pre-built .mrpack in builds/")
         self.assertTrue(validate_mrpack_artifact("26.4"))
 
@@ -254,7 +254,7 @@ class TestScriptsAndSkills(unittest.TestCase):
     def test_get_expected_mrpack_candidates(self):
         self.assertEqual(
             get_expected_mrpack_candidates("26.4")[0],
-            "builds/Mac OS Optimized-1.3.1+mc26.4.mrpack",
+            "builds/Mac OS Optimized-1.3.1+mc26.4.1.mrpack",
         )
         self.assertEqual(
             get_expected_mrpack_candidates("26.3")[0],

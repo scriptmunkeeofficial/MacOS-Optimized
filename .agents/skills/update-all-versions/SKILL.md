@@ -17,6 +17,7 @@ Rolls out a unified release (e.g., `1.3.0` -> `1.3.1`) across active `versions/*
   - `1.21.7-8` -> `1.21.8`
   - `1.21.9-10` -> `1.21.10`
   - `26.1` -> `26.1.2`
+  - `26.4` -> `26.4.1`
 
 Each directory is independent—never assume a jar, shaderpack, or config copied from one version works on another.
 
