@@ -1,13 +1,13 @@
 name = "CMD + Delete"
-filename = "cmd_delete-1.6.0-rc.1+mc26.4-fabric.jar"
+filename = "cmd_delete-1.6.0+mc26.4-fabric.jar"
 side = "client"
 
 [download]
-url = "https://cdn.modrinth.com/data/xrOWVab9/versions/OZ77skVj/cmd_delete-1.6.0-rc.1%2Bmc26.4-fabric.jar"
+url = "https://cdn.modrinth.com/data/xrOWVab9/versions/8cZd09LH/cmd_delete-1.6.0%2Bmc26.4-fabric.jar"
 hash-format = "sha512"
-hash = "4e01f9428c6d66320d91f4d1f8c27c3d835885002d929fbe577089014585b7bd943d8f1eae7b21f956cf3f033d50338e253cd0e66e57599574163ed8e30c9a03"
+hash = "1c8b517fa64af26a413309074ac270601e7dbaa3c052ead49b9259151249189c792dfc1d45764aa2d131d28c4fe1132a74d680725676365fb844d6c05c2325c8"
 
 [update]
 [update.modrinth]
 mod-id = "xrOWVab9"
-version = "OZ77skVj"
+version = "8cZd09LH"
