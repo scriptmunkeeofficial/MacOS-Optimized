@@ -134,6 +134,11 @@ hash = "e08bd9e00653ae7204fc1165aa1724db1c314223f9c9633899146c7fa175e4e4"
 metafile = true
 
 [[files]]
+file = "mods/screenshot-manager-enhanced.pw.toml"
+hash = "631f13c6d69c8457a58cd3f82244c1831b233368f1b6ea5b9ca00929db56d507"
+metafile = true
+
+[[files]]
 file = "mods/shulkerboxtooltip.pw.toml"
 hash = "924abe6b07edaab03b952cfdc174385d7b8b4644ee5269b1ea84e8826939ee3c"
 metafile = true

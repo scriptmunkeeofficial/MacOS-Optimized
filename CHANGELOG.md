@@ -9,6 +9,67 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ---
 
+## [1.3.1] - 2026-12-19
+
+Adds Minecraft `26.4.1` support (`versions/26.4/`, with `acceptable-game-versions = ["26.4"]`) and rolls out **Screenshot Manager Enhanced** `v4.0.0` (`xs5bRkXn`) across `26.4.1`, `26.3`, `26.2`, `26.1.2`, and `1.21.11`. Older active versions (`1.21.1`–`1.21.10`) remain at `1.3.0`; `1.21.6` remains frozen.
+
+**Minecraft Versions**
+- `26.4.1` (new, `versions/26.4/`), `26.3`, `26.2`, `26.1.2`, `1.21.11`
+
+**Fabric Support**
+- `26.4.1`: Loader version `0.20.1` (new)
+- `26.3`: Loader version `0.20.1` (unchanged)
+- `26.2`: Loader version `0.20.1` (updated from `0.19.5`, required by Screenshot Manager Enhanced `v4.0.0`)
+- `26.1.2`: Loader version `0.20.1` (updated from `0.19.2`, required by Screenshot Manager Enhanced `v4.0.0`)
+- `1.21.11`: Loader version `0.20.1` (updated from `0.18.4`, required by Screenshot Manager Enhanced `v4.0.0`)
+
+-----------------------
+
+**Package Updates**
+
+**Mods:**
+- Added (`26.4.1`, `26.3`): Screenshot Manager Enhanced (`screenshot-manager-enhanced-4.0.0-26.4.jar`, `screenshot-manager-enhanced-4.0.0-26.3.jar`)
+- Updated (`26.2`, `26.1.2`, `1.21.11`): Screenshot Manager Enhanced (`v2.1.0` -> `v4.0.0`; `1.21.11` jar verified Intermediary-remapped)
+- Updated (`26.4.1` migrated from `26.3`):
+  - 3D Skin Layers (`1.11.4-mc26.3` -> `1.12.0-mc26.4`)
+  - Better Block Entities (`1.4.0+mc26.3-mod` -> `1.4.1+mc26.4`)
+  - Cloth Config API (`26.3.159` -> `26.4.173`)
+  - CMD + Delete (`1.5.0+mc26.3-fabric` -> `1.6.0-rc.1+mc26.4-fabric`, RC)
+  - Elytra Contrails Mod (`1.6.10-26.3` -> `1.6.11-26.4`)
+  - Entity Culling (`1.11.3-mc26.3` -> `1.12.3-mc26.4`)
+  - [ETF] Entity Texture Features (`7.2.6-26.3-fabric` -> `7.2.10-26.4-fabric`)
+  - Fabric API (`0.166.2+26.3` -> `0.170.0+26.4.1`)
+  - Fabric Language Kotlin (`1.14.2+kotlin.2.4.21` -> `1.14.4+kotlin.2.5.0`)
+  - ImmediatelyFast (`1.17.1+26.3` -> `1.18.0+26.4`)
+  - Iris Shaders (`1.11.7+mc26.3` -> `1.12.5+mc26.4.1`)
+  - LambDynamicLights - Dynamic Lights (`4.13.0+26.3` -> `4.14.1+26.4`)
+  - Lithium (`0.26.4+mc26.3` -> `0.27.1+mc26.4`)
+  - MacOS Input Fixes (`1.16` -> `1.17`)
+  - Mod Menu (`21.0.1` -> `22.0.0-rc.3`, RC)
+  - More Culling (`26.3-1.9.0` -> `26.4-1.10.0-beta.1`, beta)
+  - Reese's Sodium Options (`2.2.6-beta.1+mc26.3` -> `2.2.9+mc26.4`)
+  - Shulker Box Tooltip (`5.4.3+26.3` -> `5.4.4+26.4`)
+  - Simple Voice Chat (`2.6.27+26.3` -> `2.6.28+26.4.1`, beta)
+  - Sodium (`0.9.3-beta.1+mc26.3` -> `0.9.4+mc26.4`)
+  - Sodium Extra (`0.9.6-beta.1+mc26.3` -> `0.9.10+mc26.4.1`)
+  - YetAnotherConfigLib (`3.9.7+26.3-fabric` -> `3.9.12+26.4-fabric`)
+  - Zoomify (`2.17.0+mc26.3-universal` -> `2.17.2+mc26.4-universal`)
+- Retained (`26.4.1`): retiNO (`1.2.0`, `minecraft >=26.3-alpha.9`), FerriteCore (`9.0.0-fabric`), Clumps (`ly-clumps-v1.1.0.jar`), Capes (`1.5.10+26.3`, pending `26.4.x` release), Simple HUD Enhanced (`4.7.5`, pending `26.4.x` release)
+- Existing mods on `1.21.11`, `26.1.2`, `26.2`, `26.3`: unchanged (aside from Screenshot Manager Enhanced)
+
+**Shaderpack Changes:**
+- Updated (`26.4.1`): Complementary Shaders - Reimagined (`r5.10` -> `r5.10.1`), Complementary Shaders - Unbound (`r5.10` -> `r5.10.1`), Mellow (`Mellow v3.5.zip` -> `Mellow v3.5.1.zip`)
+- Unchanged (`26.4.1`): BSL Shaders (`BSL_v10.1.8.zip`), MakeUp - Ultra Fast (`MakeUp-UltraFast-9.6a.zip`), Miniature Shader (`miniature-shader-2.19.zip`)
+
+**Resource Pack Changes:**
+- Updated (`26.4.1`): Translations for Sodium (`SodiumTranslations.zip`, Modrinth version `r92PdHXE` -> `4FTfregF`)
+- Unchanged (`26.4.1`): Highlighted Ores Texturepack (`Highlighted Ores.zip`)
+
+**Config Changes:**
+- Updated (`26.4.1`): `versions/26.4/config/iris.properties` (`shaderPack=Mellow v3.5.1.zip`)
+
+---
+
 ## [1.3.0] - 2026-11-20
 
 Unified v1.3.0 quality-of-life release adding **Screenshot Manager Enhanced** (`xs5bRkXn`, on `1.21.1`–`26.2` except `1.21.6`) and **CMD + Delete** (`xrOWVab9`, across all 9 active versions including `26.3`; `1.21.6` remains unchanged).

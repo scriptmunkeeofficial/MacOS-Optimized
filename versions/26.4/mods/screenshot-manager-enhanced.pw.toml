@@ -1,0 +1,13 @@
+name = "Screenshot Manager Enhanced"
+filename = "screenshot-manager-enhanced-4.0.0-26.4.jar"
+side = "client"
+
+[download]
+url = "https://cdn.modrinth.com/data/xs5bRkXn/versions/IKs0tEPD/screenshot-manager-enhanced-4.0.0-26.4.jar"
+hash-format = "sha512"
+hash = "91a87c3f63f6ff63acd4cba9e0b560fa28e3ca8c88aa3dc3bcc1f10f517a2cb5b7a1593741b5396ca7fb8d9c26ac52e8d179c86aa4b03d04d2cd821296d0d6e2"
+
+[update]
+[update.modrinth]
+mod-id = "xs5bRkXn"
+version = "IKs0tEPD"

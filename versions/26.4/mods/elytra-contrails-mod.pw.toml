@@ -1,0 +1,13 @@
+name = "Elytra Contrails Mod"
+filename = "elytratrails-1.6.11-26.4.jar"
+side = "client"
+
+[download]
+url = "https://cdn.modrinth.com/data/dWMHBEAQ/versions/P8dmavCz/elytratrails-1.6.11-26.4.jar"
+hash-format = "sha512"
+hash = "4ecff4cd679c5797cbb38009540d60a0685255ccd7cc231385a6568e6ba24aa1b1a9ef8fa9121be79f616f8faf5f6d1c3f6617fa64ca826aea1deaa9465d01d0"
+
+[update]
+[update.modrinth]
+mod-id = "dWMHBEAQ"
+version = "P8dmavCz"
