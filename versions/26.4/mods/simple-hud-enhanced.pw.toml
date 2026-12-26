@@ -1,13 +1,13 @@
 name = "Simple HUD Enhanced"
-filename = "simple-hud-enhanced+26.3-4.7.5.jar"
+filename = "simple-hud-enhanced+26.4-4.7.5.jar"
 side = "client"
 
 [download]
-url = "https://cdn.modrinth.com/data/PE656UHx/versions/zV7Skn9n/simple-hud-enhanced%2B26.3-4.7.5.jar"
+url = "https://cdn.modrinth.com/data/PE656UHx/versions/iozzVkfQ/simple-hud-enhanced%2B26.4-4.7.5.jar"
 hash-format = "sha512"
-hash = "cc1d32e8ccbcf4dcd72b20f612b01ca7731b76381e9f171066734150561b3d03d0fae444f564d5bacfe8a455b28515f9ad568e50212674979cab4a8b0d949314"
+hash = "68a52d384764a038565ea025513cd78cc39e0f03def29b696f655f99689210581bbf5398bc156db0d66b66568f06850205240531b2d65251fcf80d809ee4e8f5"
 
 [update]
 [update.modrinth]
 mod-id = "PE656UHx"
-version = "zV7Skn9n"
+version = "iozzVkfQ"

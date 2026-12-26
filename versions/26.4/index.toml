@@ -35,12 +35,7 @@ metafile = true
 
 [[files]]
 file = "mods/better-block-entities.pw.toml"
-hash = "e1bb88d0a0f49a4c1c0b2f89863de7653e86b2c629034819e829c25856aac269"
-metafile = true
-
-[[files]]
-file = "mods/capes.pw.toml"
-hash = "8462f48f7578d8c8828d56cb92149051757aab03fd7621e6590bf6877bc53024"
+hash = "9affd0cd475a8ad6f20b351334814e77ee878e1d8b227b661f17135788083653"
 metafile = true
 
 [[files]]
@@ -50,12 +45,12 @@ metafile = true
 
 [[files]]
 file = "mods/cmd-delete.pw.toml"
-hash = "ca9ace8970ea856d2bd29f797990a312cc63ae8a687fe662805ee80301afadbb"
+hash = "095308a2d334d50cb5d9c755303511537204b9962af9c2752bb198e15b7a352a"
 metafile = true
 
 [[files]]
 file = "mods/elytra-contrails-mod.pw.toml"
-hash = "6dd7cb5a2aed188e58ae25a0fd776b9c2a905786151ceafd3a3b5cdec76a1cea"
+hash = "16fdb199f24bc8c0136aa7c4e10a284b0cf51b8673b1eef19519c1e839261ffe"
 metafile = true
 
 [[files]]
@@ -65,12 +60,12 @@ metafile = true
 
 [[files]]
 file = "mods/entitytexturefeatures.pw.toml"
-hash = "e0ea022f4821064c5ade34905b55a29c72ab2eba006a7ae2e92d25fe8edb1771"
+hash = "9f834f5c992aab6addba1b554a63c4e0b974de44cb92526ee84aea18142eef00"
 metafile = true
 
 [[files]]
 file = "mods/fabric-api.pw.toml"
-hash = "dba3b233ae8f967a94f5a3a0db984cbb8f5e6322aed789a4cc26654377c781d3"
+hash = "f996947547f69eeda36f88b4d670cade34651c875e1b1ca39ea92a5fddad487c"
 metafile = true
 
 [[files]]
@@ -85,7 +80,7 @@ metafile = true
 
 [[files]]
 file = "mods/immediatelyfast.pw.toml"
-hash = "e21b64481b1bd0f3f3760a50fa68bbcb5eb559980c9b881998f7e538c1894fd9"
+hash = "ed3f860ddcb96f0e9d3ab01c89f82302316f8afa21d74dc1b45d795c548ad005"
 metafile = true
 
 [[files]]
@@ -145,7 +140,7 @@ metafile = true
 
 [[files]]
 file = "mods/simple-hud-enhanced.pw.toml"
-hash = "550d7fa4cc81ce7842877d690c01210529ab048127af200bfaab714cb6b6b498"
+hash = "421fb46d88eff39815dcf31ed30aae0abdce5a6ca745dda0c4d1b834b3d74cd1"
 metafile = true
 
 [[files]]
@@ -184,7 +179,7 @@ metafile = true
 
 [[files]]
 file = "resourcepacks/translations-for-sodium.pw.toml"
-hash = "1079dbe0b66d174bd2375aab0e79e38b0af8b0de850d8d7318b15204aec97fd5"
+hash = "11e40f36934c5d644a679291e5925a4873e107f7f333a32da0277a79275bcf69"
 metafile = true
 
 [[files]]
@@ -201,7 +196,7 @@ hash = "ff5e52ebfaa7cc5172c98f6ffe3f4d1081e5e51b0105ae6ee9f3b9ddcddedc7e"
 
 [[files]]
 file = "shaderpacks/bsl-shaders.pw.toml"
-hash = "31135d68099785a089f03c458fb5d1e8060a4ccec81dd3b8c36ae34ea4b9c121"
+hash = "5f41496957343eb8fe9926c4d17959f9eb3f81521ad165182fda69dee2090607"
 metafile = true
 
 [[files]]
@@ -216,7 +211,7 @@ metafile = true
 
 [[files]]
 file = "shaderpacks/makeup-ultra-fast-shaders.pw.toml"
-hash = "0e60b67ad2358ba08dc63511c6d9fb8555103855256673c47209112b1cbf12a2"
+hash = "dd2b23fc7c9523117c44e01d6b4ad918bb9a2d63e32d886e39bfc480dad84956"
 metafile = true
 
 [[files]]
